@@ -1,0 +1,8 @@
+{% load formato %}<a class="tarjeta" href="{% url 'catalogo:detalle' producto.pk %}">
+  <span class="etiqueta">{{ producto.get_categoria_display }}</span>
+  <h3 class="tarjeta__nombre">{{ producto.nombre }}</h3>
+  <div class="tarjeta__pie">
+    <span class="precio">{{ producto.precio|clp }}</span>
+    {% include "catalogo/_stock.html" %}
+  </div>
+</a>
