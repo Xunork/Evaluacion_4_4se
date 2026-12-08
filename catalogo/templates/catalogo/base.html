@@ -4,26 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}Catálogo{% endblock %} | Ferretería</title>
+    <title>{% block titulo %}Inicio{% endblock %} | Ferretería</title>
     <link rel="stylesheet" href="{% static 'catalogo/css/estilos.css' %}">
 </head>
 <body>
     <header class="cabecera">
         <div class="contenedor cabecera-fila">
-            <a class="marca" href="{% url 'catalogo:lista' %}">Ferretería</a>
+            <a class="logo" href="{% url 'catalogo:inicio' %}">Ferretería <span>/ Catálogo online</span></a>
             <nav class="menu">
+                <a href="{% url 'catalogo:inicio' %}">Inicio</a>
                 <a href="{% url 'catalogo:lista' %}">Catálogo</a>
-                <a href="{% url 'admin:index' %}">Administración</a>
+                <a href="{% url 'catalogo:inicio' %}#api">API</a>
+                <a class="boton-chico" href="{% url 'admin:index' %}">Administración</a>
             </nav>
         </div>
     </header>
 
-    <main class="contenedor">
+    <main class="contenedor principal">
         {% block contenido %}{% endblock %}
     </main>
 
     <footer class="pie">
-        <div class="contenedor">Catálogo online - Programación Back End TI3041</div>
+        <div class="contenedor">Ferretería - Catálogo online y API REST · Programación Back End TI3041</div>
     </footer>
 </body>
 </html>

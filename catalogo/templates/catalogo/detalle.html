@@ -1,41 +1,53 @@
 {% extends 'catalogo/base.html' %}
-{% load formato %}
+{% load static formato %}
 
 {% block titulo %}{{ producto.nombre }}{% endblock %}
 
 {% block contenido %}
-<a class="volver" href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
+<a class="boton secundario volver" href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
 
-<div class="detalle">
-    <div>
+<section class="detalle">
+    <div class="detalle-foto">
+        <img src="{% static producto.ruta_imagen %}" alt="{{ producto.nombre }}">
+    </div>
+
+    <div class="detalle-info">
         <span class="etiqueta">{{ producto.categoria }}</span>
         <h1>{{ producto.nombre }}</h1>
         <p class="precio precio-grande">{{ producto.precio|clp }}</p>
         {% include 'catalogo/_stock.html' %}
-    </div>
 
-    <table class="ficha">
-        <tr>
-            <th>Código</th>
-            <td>#{{ producto.id }}</td>
-        </tr>
-        <tr>
-            <th>Categoría</th>
-            <td>{{ producto.categoria }}</td>
-        </tr>
-        <tr>
-            <th>Precio</th>
-            <td>{{ producto.precio|clp }} CLP</td>
-        </tr>
-        <tr>
-            <th>Stock</th>
-            <td>{{ producto.stock }} unidades</td>
-        </tr>
-    </table>
-</div>
+        <table class="ficha">
+            <tr>
+                <th>Código</th>
+                <td>#{{ producto.id }}</td>
+            </tr>
+            <tr>
+                <th>Categoría</th>
+                <td>{{ producto.categoria }}</td>
+            </tr>
+            <tr>
+                <th>Precio</th>
+                <td>{{ producto.precio|clp }} CLP</td>
+            </tr>
+            <tr>
+                <th>Stock</th>
+                <td>{{ producto.stock }} unidades</td>
+            </tr>
+        </table>
+
+        <div class="botones">
+            <a class="boton" href="{% url 'catalogo:lista' %}?categoria={{ producto.categoria }}">Más de {{ producto.categoria }}</a>
+            <a class="boton secundario" href="{% url 'producto-detail' producto.id %}">Ver en la API</a>
+        </div>
+    </div>
+</section>
 
 {% if relacionados %}
-    <h2 class="subtitulo">Más productos de {{ producto.categoria }}</h2>
+    <div class="titulo-seccion">
+        <h2>También te puede interesar</h2>
+        <a href="{% url 'catalogo:lista' %}?categoria={{ producto.categoria }}">Ver todos &rarr;</a>
+    </div>
     <div class="grilla">
         {% for producto in relacionados %}
             {% include 'catalogo/_tarjeta.html' %}

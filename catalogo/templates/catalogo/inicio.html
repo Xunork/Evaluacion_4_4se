@@ -1,0 +1,142 @@
+{% extends 'catalogo/base.html' %}
+{% load static %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+    <div class="portada-texto">
+        <p class="antetitulo">Herramientas y materiales de construcción</p>
+        <h1>Todo lo que necesitas para tu obra y taller.</h1>
+        <p class="bajada">Herramientas manuales y eléctricas, fijaciones, pinturas, electricidad y gasfitería con stock actualizado en línea.</p>
+        <div class="botones">
+            <a class="boton" href="{% url 'catalogo:lista' %}">Ver catálogo completo</a>
+            <a class="boton secundario" href="#api">Conocer la API</a>
+        </div>
+        <div class="cifras">
+            <div>
+                <strong>{{ total_productos }}</strong>
+                <span>Productos</span>
+            </div>
+            <div>
+                <strong>{{ categorias|length }}</strong>
+                <span>Categorías</span>
+            </div>
+            <div>
+                <strong>{{ total_stock }}</strong>
+                <span>Unidades en stock</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="portada-fotos">
+        {% for cat in categorias|slice:':4' %}
+            {% if cat.producto %}
+                <a href="{% url 'catalogo:detalle' cat.producto.id %}">
+                    <img src="{% static cat.producto.ruta_imagen %}" alt="{{ cat.producto.nombre }}">
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="ventajas">
+    <article class="ventaja">
+        <span class="numero">01 / Herramientas</span>
+        <h3>Equipamiento manual y eléctrico</h3>
+        <p>Herramientas de corte, medición, ajuste y perforación para el trabajo de todos los días.</p>
+    </article>
+    <article class="ventaja">
+        <span class="numero">02 / Terminaciones</span>
+        <h3>Fijaciones y pinturas</h3>
+        <p>Tornillos, tarugos, adhesivos, selladores y pinturas para interior y exterior.</p>
+    </article>
+    <article class="ventaja">
+        <span class="numero">03 / Instalaciones</span>
+        <h3>Electricidad y gasfitería</h3>
+        <p>Cables, enchufes, ampolletas, llaves de paso y accesorios para el hogar.</p>
+    </article>
+</section>
+
+<div class="titulo-seccion">
+    <h2>Categorías</h2>
+    <a href="{% url 'catalogo:lista' %}">Ver todo el catálogo &rarr;</a>
+</div>
+<div class="categorias">
+    {% for cat in categorias %}
+        <a class="categoria" href="{% url 'catalogo:lista' %}?categoria={{ cat.valor }}">
+            {% if cat.producto %}
+                <img src="{% static cat.producto.ruta_imagen %}" alt="{{ cat.nombre }}">
+            {% endif %}
+            <div>
+                <strong>{{ cat.nombre }}</strong>
+                <span>{{ cat.total }} productos</span>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+
+<div class="titulo-seccion">
+    <h2>Productos destacados</h2>
+    <a href="{% url 'catalogo:lista' %}">Ver los {{ total_productos }} productos &rarr;</a>
+</div>
+<div class="grilla">
+    {% for producto in destacados %}
+        {% include 'catalogo/_tarjeta.html' %}
+    {% endfor %}
+</div>
+
+<section class="api" id="api">
+    <div class="api-texto">
+        <p class="antetitulo">API REST</p>
+        <h2>Conecta el catálogo con tu aplicación</h2>
+        <p>Nuestra API entrega los productos en formato JSON para apps móviles y socios comerciales. La lectura es pública y para crear, editar o eliminar productos se necesita un token JWT de administrador.</p>
+        <table class="rutas">
+            <tr>
+                <td><span class="metodo">GET</span></td>
+                <td>/api/productos/</td>
+                <td>Listado de productos</td>
+            </tr>
+            <tr>
+                <td><span class="metodo">GET</span></td>
+                <td>/api/productos/{id}/</td>
+                <td>Detalle de un producto</td>
+            </tr>
+            <tr>
+                <td><span class="metodo escritura">POST</span></td>
+                <td>/api/productos/</td>
+                <td>Crear producto</td>
+            </tr>
+            <tr>
+                <td><span class="metodo escritura">PUT</span></td>
+                <td>/api/productos/{id}/</td>
+                <td>Actualizar producto</td>
+            </tr>
+            <tr>
+                <td><span class="metodo escritura">DELETE</span></td>
+                <td>/api/productos/{id}/</td>
+                <td>Eliminar producto</td>
+            </tr>
+            <tr>
+                <td><span class="metodo escritura">POST</span></td>
+                <td>/api/token/</td>
+                <td>Obtener token JWT</td>
+            </tr>
+        </table>
+        <a class="boton" href="{% url 'producto-list' %}">Probar la API</a>
+    </div>
+
+    {% if ejemplo %}
+        <div class="codigo">
+            <p class="codigo-titulo">GET /api/productos/{{ ejemplo.id }}/</p>
+<pre>{
+    "id": {{ ejemplo.id }},
+    "nombre": "{{ ejemplo.nombre }}",
+    "categoria": "{{ ejemplo.categoria }}",
+    "precio": {{ ejemplo.precio }},
+    "stock": {{ ejemplo.stock }}
+}</pre>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

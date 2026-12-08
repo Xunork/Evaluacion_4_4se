@@ -52,6 +52,14 @@ Herramienta usada: Claude (Claude Code), como copiloto.
 - Respuesta: generó `coleccion_pruebas.sh` con 18 pruebas que muestran el código esperado y el obtenido.
 - Pruebas que fallaron al principio: en la etapa 2 la prueba de actualizar y eliminar usaba el id 41 fijo y daba 404, porque el producto creado tenía el id 42. Se corrigió para usar el id que devuelve la API al crear. El detalle está en `pruebas_api.md`.
 
+### Consulta 8: Mejorar el front end
+
+- Prompt: "Mejora el front end con una página de inicio y fotos de cada producto, con un estilo parecido al de mi evaluación 3."
+- Respuesta: hizo una página de inicio con portada, categorías, productos destacados y una sección que explica la API. Agregó el campo `imagen` al modelo, una foto para cada uno de los 40 productos y una imagen por defecto para los productos nuevos.
+- Qué usé o modifiqué: usé las fotos de mi evaluación anterior, copiadas a este proyecto, y se les borró la marca de agua de otras tiendas. Le pedí que no conectara las dos evaluaciones, solo que el diseño fuera parecido.
+
 ## Parte 2: Explicación del proceso
 
-(Escribir con mis propias palabras, de 10 a 20 líneas.)
+Primero que nada le pedi que me ayudara a orientarme mejor en las intrucciones de la guia de la evaluacion 4, con eso tambien le dije que me ayudara a organizar las partes para hacer entre los 4 a 5 commits.
+por el simple hecho de que normalmente me pierdo mucho y tiendo a confundirme demasiado por mi mismo, asique le pedi estas cosas para ir bien y sin errores aunque solo hacia caso a la ia por lo que igualmente hubieron algunos conceptos en los cuales no entendi del todo, aun asi le pedia que fuera explicandome los cambios que le pedia como los frondend, el cambio de base de datos de sqlite a mysql, etc.
+Tambien le pedia ayuda en entender y como aplicar los conceptos enseñados en clases cuando se me olviadaban para verlos mejor tal como el JWT que al principio se me habia olvidado y por ende se me complico aplicarlo al codigo, pero con la ia ya me quedo claro mas o menos que es tipo una forma de iniciar sesion poniendo solo una vez el usuario y contraseña para que te den un token que seria como una identificacion con el cual despues no seria necesario volver a poner el usuario ni la contraseña , o es por lo que entendi

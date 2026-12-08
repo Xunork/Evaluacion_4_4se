@@ -3,23 +3,27 @@
 {% block titulo %}Catálogo{% endblock %}
 
 {% block contenido %}
-<h1>{% if categoria %}{{ categoria }}{% else %}Catálogo{% endif %}</h1>
-<p class="texto-suave">{{ productos|length }} productos</p>
-
-<form class="buscador" method="get">
-    {% if categoria %}
-        <input type="hidden" name="categoria" value="{{ categoria }}">
-    {% endif %}
-    <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar producto...">
-</form>
+<p class="antetitulo">Catálogo</p>
+<h1>{% if categoria %}{{ categoria }}{% else %}Todos los productos{% endif %}</h1>
+<p class="texto-suave">{{ productos|length }} productos encontrados</p>
 
 <div class="filtros">
-    <a class="filtro {% if not categoria %}activo{% endif %}" href="{% url 'catalogo:lista' %}">Todas</a>
-    {% for cat in categorias %}
-        <a class="filtro {% if categoria == cat.valor %}activo{% endif %}" href="?categoria={{ cat.valor }}">
-            {{ cat.nombre }} <span class="cantidad">{{ cat.total }}</span>
-        </a>
-    {% endfor %}
+    <form class="buscador" method="get">
+        {% if categoria %}
+            <input type="hidden" name="categoria" value="{{ categoria }}">
+        {% endif %}
+        <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar producto...">
+        <button class="boton" type="submit">Buscar</button>
+    </form>
+
+    <div class="opciones">
+        <a class="opcion {% if not categoria %}activa{% endif %}" href="{% url 'catalogo:lista' %}">Todas</a>
+        {% for cat in categorias %}
+            <a class="opcion {% if categoria == cat.valor %}activa{% endif %}" href="?categoria={{ cat.valor }}">
+                {{ cat.nombre }} <span>{{ cat.total }}</span>
+            </a>
+        {% endfor %}
+    </div>
 </div>
 
 {% if productos %}
@@ -30,7 +34,7 @@
     </div>
 {% else %}
     <div class="vacio">
-        <p>No se encontraron productos.</p>
+        <p>No se encontraron productos con esa búsqueda.</p>
         <a class="boton" href="{% url 'catalogo:lista' %}">Ver todo el catálogo</a>
     </div>
 {% endif %}

@@ -1,6 +1,34 @@
+from django.db.models import Sum
 from django.shortcuts import get_object_or_404, render
 
 from .models import Producto
+
+
+def obtener_categorias():
+    categorias = []
+    for valor, nombre in Producto.CATEGORIAS:
+        productos = Producto.objects.filter(categoria=valor)
+        categorias.append({
+            'valor': valor,
+            'nombre': nombre,
+            'total': productos.count(),
+            'producto': productos.first(),
+        })
+    return categorias
+
+
+def inicio(request):
+    total_stock = Producto.objects.aggregate(total=Sum('stock'))['total']
+    ejemplo = Producto.objects.first()
+
+    contexto = {
+        'total_productos': Producto.objects.count(),
+        'total_stock': total_stock or 0,
+        'categorias': obtener_categorias(),
+        'destacados': Producto.objects.order_by('-precio')[:4],
+        'ejemplo': ejemplo,
+    }
+    return render(request, 'catalogo/inicio.html', contexto)
 
 
 def catalogo(request):
@@ -13,14 +41,9 @@ def catalogo(request):
     if busqueda:
         productos = productos.filter(nombre__icontains=busqueda)
 
-    categorias = []
-    for valor, nombre in Producto.CATEGORIAS:
-        total = Producto.objects.filter(categoria=valor).count()
-        categorias.append({'valor': valor, 'nombre': nombre, 'total': total})
-
     contexto = {
         'productos': productos,
-        'categorias': categorias,
+        'categorias': obtener_categorias(),
         'categoria': categoria,
         'busqueda': busqueda,
     }

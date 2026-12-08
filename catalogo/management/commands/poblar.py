@@ -60,6 +60,7 @@ class Command(BaseCommand):
                 categoria=categoria,
                 precio=precio,
                 stock=stock,
+                imagen=f'producto_{numero}.jpg',
             )
             numero += 1
 

@@ -58,7 +58,12 @@ python manage.py runserver
 | POST | /api/token/ | Obtener token |
 | POST | /api/token/refresh/ | Refrescar token |
 
-El catálogo web está en `http://localhost:8000/` y el admin en `/admin/`.
+Páginas web:
+
+- `/` página de inicio
+- `/catalogo/` catálogo con buscador y filtro por categoría
+- `/productos/{id}/` detalle del producto
+- `/admin/` administración de Django
 
 ## Pruebas
 

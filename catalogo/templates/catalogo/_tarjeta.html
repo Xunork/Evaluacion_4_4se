@@ -1,9 +1,11 @@
-{% load formato %}
-<a class="tarjeta" href="{% url 'catalogo:detalle' producto.id %}">
+{% load static formato %}
+<article class="tarjeta">
+    <a class="foto" href="{% url 'catalogo:detalle' producto.id %}">
+        <img src="{% static producto.ruta_imagen %}" alt="{{ producto.nombre }}">
+    </a>
     <span class="etiqueta">{{ producto.categoria }}</span>
-    <h3>{{ producto.nombre }}</h3>
-    <div class="tarjeta-pie">
-        <span class="precio">{{ producto.precio|clp }}</span>
-        {% include 'catalogo/_stock.html' %}
-    </div>
-</a>
+    <h3><a href="{% url 'catalogo:detalle' producto.id %}">{{ producto.nombre }}</a></h3>
+    <p class="precio">{{ producto.precio|clp }}</p>
+    {% include 'catalogo/_stock.html' %}
+    <a class="boton" href="{% url 'catalogo:detalle' producto.id %}">Ver detalle</a>
+</article>
