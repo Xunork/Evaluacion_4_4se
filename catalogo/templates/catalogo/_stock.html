@@ -1,1 +1,7 @@
-{% if producto.stock == 0 %}<span class="stock stock--agotado">Sin stock</span>{% elif producto.stock <= 5 %}<span class="stock stock--bajo">Quedan {{ producto.stock }}</span>{% else %}<span class="stock">{{ producto.stock }} en stock</span>{% endif %}
+{% if producto.stock == 0 %}
+    <span class="stock agotado">Sin stock</span>
+{% elif producto.stock <= 5 %}
+    <span class="stock bajo">Quedan {{ producto.stock }}</span>
+{% else %}
+    <span class="stock">{{ producto.stock }} en stock</span>
+{% endif %}

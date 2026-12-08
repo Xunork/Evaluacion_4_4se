@@ -4,8 +4,6 @@ register = template.Library()
 
 
 @register.filter
-def clp(valor):
-    try:
-        return '$' + f'{int(valor):,}'.replace(',', '.')
-    except (TypeError, ValueError):
-        return valor
+def clp(precio):
+    texto = f'{precio:,}'
+    return '$' + texto.replace(',', '.')

@@ -1,30 +1,29 @@
-{% load static %}<!DOCTYPE html>
+{% load static %}
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}Catálogo{% endblock %} · Ferretería</title>
-  <link rel="stylesheet" href="{% static 'catalogo/css/estilos.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Catálogo{% endblock %} | Ferretería</title>
+    <link rel="stylesheet" href="{% static 'catalogo/css/estilos.css' %}">
 </head>
 <body>
-  <header class="cabecera">
-    <div class="contenedor cabecera__fila">
-      <a class="marca" href="{% url 'catalogo:lista' %}">
-        <span class="marca__punto" aria-hidden="true"></span>Ferretería
-      </a>
-      <nav class="menu">
-        <a href="{% url 'catalogo:lista' %}">Catálogo</a>
-        <a href="{% url 'admin:index' %}">Administración</a>
-      </nav>
-    </div>
-  </header>
+    <header class="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a class="marca" href="{% url 'catalogo:lista' %}">Ferretería</a>
+            <nav class="menu">
+                <a href="{% url 'catalogo:lista' %}">Catálogo</a>
+                <a href="{% url 'admin:index' %}">Administración</a>
+            </nav>
+        </div>
+    </header>
 
-  <main class="contenedor">
-    {% block contenido %}{% endblock %}
-  </main>
+    <main class="contenedor">
+        {% block contenido %}{% endblock %}
+    </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor">Catálogo online · Programación Back End TI3041</div>
-  </footer>
+    <footer class="pie">
+        <div class="contenedor">Catálogo online - Programación Back End TI3041</div>
+    </footer>
 </body>
 </html>

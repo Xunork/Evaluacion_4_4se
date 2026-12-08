@@ -51,9 +51,17 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         Producto.objects.all().delete()
-        Producto.objects.bulk_create(
-            Producto(nombre=nombre, categoria=categoria, precio=precio, stock=stock)
-            for nombre, categoria, precio, stock in PRODUCTOS
-        )
+
+        numero = 1
+        for nombre, categoria, precio, stock in PRODUCTOS:
+            Producto.objects.create(
+                id=numero,
+                nombre=nombre,
+                categoria=categoria,
+                precio=precio,
+                stock=stock,
+            )
+            numero += 1
+
         total = Producto.objects.count()
-        self.stdout.write(self.style.SUCCESS(f'Listo: {total} productos en la BD'))
+        self.stdout.write(f'Listo: {total} productos en la BD')

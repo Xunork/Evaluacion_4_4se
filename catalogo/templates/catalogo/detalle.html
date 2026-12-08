@@ -1,35 +1,45 @@
-{% extends "catalogo/base.html" %}
+{% extends 'catalogo/base.html' %}
 {% load formato %}
 
 {% block titulo %}{{ producto.nombre }}{% endblock %}
 
 {% block contenido %}
-<a class="volver" href="{% url 'catalogo:lista' %}?categoria={{ producto.categoria|urlencode }}">← {{ producto.get_categoria_display }}</a>
+<a class="volver" href="{% url 'catalogo:lista' %}">&larr; Volver al catálogo</a>
 
-<article class="detalle">
-  <div class="detalle__cabecera">
-    <span class="etiqueta">{{ producto.get_categoria_display }}</span>
-    <h1>{{ producto.nombre }}</h1>
-    <p class="precio precio--grande">{{ producto.precio|clp }}</p>
-    {% include "catalogo/_stock.html" %}
-  </div>
+<div class="detalle">
+    <div>
+        <span class="etiqueta">{{ producto.categoria }}</span>
+        <h1>{{ producto.nombre }}</h1>
+        <p class="precio precio-grande">{{ producto.precio|clp }}</p>
+        {% include 'catalogo/_stock.html' %}
+    </div>
 
-  <dl class="ficha">
-    <div><dt>Código</dt><dd>#{{ producto.pk }}</dd></div>
-    <div><dt>Categoría</dt><dd>{{ producto.get_categoria_display }}</dd></div>
-    <div><dt>Precio</dt><dd>{{ producto.precio|clp }} CLP</dd></div>
-    <div><dt>Unidades disponibles</dt><dd>{{ producto.stock }}</dd></div>
-  </dl>
-</article>
+    <table class="ficha">
+        <tr>
+            <th>Código</th>
+            <td>#{{ producto.id }}</td>
+        </tr>
+        <tr>
+            <th>Categoría</th>
+            <td>{{ producto.categoria }}</td>
+        </tr>
+        <tr>
+            <th>Precio</th>
+            <td>{{ producto.precio|clp }} CLP</td>
+        </tr>
+        <tr>
+            <th>Stock</th>
+            <td>{{ producto.stock }} unidades</td>
+        </tr>
+    </table>
+</div>
 
 {% if relacionados %}
-<section class="relacionados">
-  <h2>También en {{ producto.get_categoria_display }}</h2>
-  <ul class="grilla">
-    {% for producto in relacionados %}
-    <li>{% include "catalogo/_tarjeta.html" %}</li>
-    {% endfor %}
-  </ul>
-</section>
+    <h2 class="subtitulo">Más productos de {{ producto.categoria }}</h2>
+    <div class="grilla">
+        {% for producto in relacionados %}
+            {% include 'catalogo/_tarjeta.html' %}
+        {% endfor %}
+    </div>
 {% endif %}
 {% endblock %}
